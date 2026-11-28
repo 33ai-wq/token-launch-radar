@@ -3,12 +3,98 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Token Radar: pre-token protocols ranked by implied value</title>
+<title>Token Radar — pre-token protocols ranked by implied value</title>
 <link rel="stylesheet" href="app.css">
 </head>
 <body>
 <a class="skip" href="#board">Skip to the board</a>
-<main id="board" tabindex="-1" aria-busy="true"></main>
+
+<header class="top">
+  <div class="brand">
+    <span class="mark" aria-hidden="true"></span>
+    <div>
+      <h1>Token Radar</h1>
+      <p class="sub">Protocols that record no token yet, ranked by what a launch would be worth — priced with the market's own multiples.</p>
+    </div>
+  </div>
+  <dl class="facts">
+    <div><dt>Snapshot</dt><dd id="f-date">—</dd></div>
+    <div><dt>Model</dt><dd id="f-model">—</dd></div>
+    <div><dt>Board</dt><dd id="f-board">—</dd></div>
+    <div><dt>Watchlist</dt><dd id="f-watch">—</dd></div>
+    <div><dt>Live comparables</dt><dd id="f-mult">—</dd></div>
+  </dl>
+</header>
+
+<nav class="tabs" role="tablist" aria-label="Views">
+  <button role="tab" class="tab is-on" data-view="board" aria-selected="true">Board</button>
+  <button role="tab" class="tab" data-view="live" aria-selected="false">Live token</button>
+  <button role="tab" class="tab" data-view="method" aria-selected="false">How it is priced</button>
+</nav>
+
+<section class="toolbar" id="toolbar">
+  <label class="field grow">
+    <span>Search</span>
+    <input id="q" type="search" placeholder="protocol, category or chain" autocomplete="off">
+  </label>
+  <label class="field">
+    <span>Category</span>
+    <select id="cat"></select>
+  </label>
+  <label class="field">
+    <span>Chain</span>
+    <select id="chain"></select>
+  </label>
+  <label class="field">
+    <span>TVL at least</span>
+    <select id="floor">
+      <option value="0">any</option>
+      <option value="1000000">$1M</option>
+      <option value="50000000">$50M (watchlist floor)</option>
+      <option value="250000000">$250M</option>
+      <option value="1000000000">$1B</option>
+    </select>
+  </label>
+  <label class="check"><input id="watch" type="checkbox"> <span>Watchlist only</span></label>
+  <label class="check"><input id="growing" type="checkbox"> <span>Growing 7d</span></label>
+  <output id="count" aria-live="polite">—</output>
+</section>
+
+<main id="board" class="wrap" tabindex="-1">
+  <div class="grid">
+    <div class="tablecard">
+      <table id="table">
+        <thead>
+          <tr>
+            <th class="num" data-sort="rank">#</th>
+            <th data-sort="name">Protocol</th>
+            <th class="num" data-sort="tvl_usd" title="Total value locked, whole dollars">TVL</th>
+            <th class="num" data-sort="change_7d" title="Change in TVL over seven days">7d</th>
+            <th class="num" data-sort="age_days" title="Days DefiLlama has tracked the protocol">Age</th>
+            <th class="num" data-sort="multiple" title="The multiple this row is priced with">Multiple</th>
+            <th class="num" data-sort="implied_value_usd" title="Implied value: TVL x multiple x growth x maturity">Implied value</th>
+            <th class="num" data-sort="farm_cost_usd" title="Capital the farm plan asks for">Farm</th>
+          </tr>
+        </thead>
+        <tbody id="rows"></tbody>
+      </table>
+      <p class="empty" id="empty" hidden>No protocol matches these filters.</p>
+    </div>
+
+    <aside class="detail" id="detail" hidden>
+      <button class="close" id="close" aria-label="Close the detail view">×</button>
+      <div id="detail-body"></div>
+    </aside>
+  </div>
+
+  <section class="pane" id="pane-method" hidden></section>
+  <section class="pane" id="pane-live" hidden></section>
+</main>
+
+<footer class="foot">
+  <p id="foot-note">—</p>
+</footer>
+
 <script src="../data.js"></script>
 <script src="app.js"></script>
 </body>
